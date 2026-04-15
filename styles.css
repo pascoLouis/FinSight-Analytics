@@ -1,0 +1,290 @@
+:root {
+  --bg: #f1f5ff;
+  --bg-2: #e8eeff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --text: #111827;
+  --text-soft: #4b5563;
+  --primary: #4f46e5;
+  --secondary: #0891b2;
+  --accent: #ec4899;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --border: rgba(148, 163, 184, 0.25);
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+body.dark {
+  --bg: #0b1120;
+  --bg-2: #111a33;
+  --surface: rgba(15, 23, 42, 0.7);
+  --text: #e5e7eb;
+  --text-soft: #c7d2fe;
+  --primary: #818cf8;
+  --secondary: #22d3ee;
+  --accent: #f472b6;
+  --success: #4ade80;
+  --danger: #f87171;
+  --border: rgba(129, 140, 248, 0.25);
+  --shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, var(--bg-2), var(--bg));
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.sidebar {
+  padding: 1.2rem;
+  position: sticky;
+  top: 1rem;
+  height: calc(100vh - 2rem);
+}
+
+.brand {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.brand p {
+  margin: 0.2rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+.nav-links {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nav-btn,
+.theme-toggle,
+.save-btn,
+.entry-form button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.nav-btn.active {
+  color: white;
+  border: none;
+  background: linear-gradient(120deg, var(--primary), var(--secondary));
+}
+
+.theme-block {
+  margin-top: 1.2rem;
+}
+
+.theme-block p {
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+}
+
+.main-content {
+  padding: 0.2rem;
+}
+
+.top-bar h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.top-bar p {
+  margin: 0.4rem 0 0;
+  color: var(--text-soft);
+}
+
+.kpi-grid {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+}
+
+.kpi-card {
+  padding: 1rem;
+}
+
+.kpi-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.kpi-card h3 {
+  margin: 0.7rem 0 0;
+  font-size: 1.35rem;
+}
+
+.forms-grid {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-card {
+  padding: 1rem;
+}
+
+.form-card h3 {
+  margin-top: 0;
+}
+
+.entry-form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.entry-form label,
+.settings-grid label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.entry-form input,
+.entry-form select,
+.settings-grid select {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+body.dark .entry-form input,
+body.dark .entry-form select,
+body.dark .settings-grid select {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.charts-grid {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.chart-card {
+  min-height: 250px;
+  padding: 0.8rem;
+}
+
+.chart-card h4 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.chart-card canvas {
+  width: 100% !important;
+  height: 190px !important;
+}
+
+.hidden {
+  display: none;
+}
+
+.settings-card {
+  padding: 1.2rem;
+  max-width: 780px;
+}
+
+.settings-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1rem 0;
+}
+
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+
+@media (max-width: 1200px) {
+  .charts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    height: auto;
+    position: relative;
+    top: 0;
+  }
+
+  .forms-grid,
+  .charts-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
